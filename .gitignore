@@ -1,0 +1,3 @@
+backup/
+*.log
+.system_generated/

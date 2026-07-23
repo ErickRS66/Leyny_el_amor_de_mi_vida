@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestra Historia de Amor - 2 Años Juntos</title>
+
+  <!-- SEO & Meta -->
+  <meta name="description" content="Una experiencia interactiva celebrando 2 años de amor inolvidable." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Reenie+Beanie&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- Audio de Fondo (Stephen Sanchez - Until I Found You) -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="audio/musica.mp3" type="audio/mpeg" />
+    <source src="audio/musica.m4a" type="audio/mp4" />
+  </audio>
+
+  <!-- Widget Flotante Discreto de Control de Audio -->
+  <button id="audio-control-btn" class="audio-floating-widget" aria-label="Controlar Música">
+    <span class="disc-icon">🎵</span>
+    <span class="audio-status-text">Until I Found You</span>
+    <span class="equalizer-bars">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </span>
+  </button>
+
+  <!-- Canvas Interactivo de Fondo (Flores y Pétalos) -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Header Fijo Superior -->
+  <header class="fixed-header" id="main-header">
+    <div class="header-logo">
+      <span class="heart-icon">💖</span>
+      <span class="header-title">Leyny & Erick</span>
+    </div>
+
+    <div class="header-timer-badge" id="header-timer">
+      <span class="live-dot"></span>
+      <span id="compact-timer-text">Calculando tiempo...</span>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal con Desplazamiento Horizontal -->
+  <main class="app-viewport">
+    <div class="horizontal-track" id="main-track">
+
+      <!-- PANTALLA 0: PORTADA (COVER) -->
+      <section class="screen-section hero-screen" id="screen-cover">
+        <div class="hero-content">
+          <div class="anniversary-badge">✦ 23 de Julio de 2024 &bull; 2 Años Juntos ✦</div>
+          <h1 class="hero-title">Nuestra Historia de Amor</h1>
+          <p class="hero-subtitle">Dos años construyendo un universo de momentos inolvidables a tu lado.</p>
+
+          <!-- Contador Principal Destacado -->
+          <div class="main-counter-card">
+            <h3 class="counter-heading">Tiempo Juntos</h3>
+            <div class="counter-grid">
+              <div class="counter-item">
+                <span class="counter-number" id="count-years">0</span>
+                <span class="counter-label">Años</span>
+              </div>
+              <div class="counter-divider">:</div>
+              <div class="counter-item">
+                <span class="counter-number" id="count-months">0</span>
+                <span class="counter-label">Meses</span>
+              </div>
+              <div class="counter-divider">:</div>
+              <div class="counter-item">
+                <span class="counter-number" id="count-days">0</span>
+                <span class="counter-label">Días</span>
+              </div>
+              <div class="counter-divider">:</div>
+              <div class="counter-item">
+                <span class="counter-number" id="count-hours">00</span>
+                <span class="counter-label">Horas</span>
+              </div>
+              <div class="counter-divider">:</div>
+              <div class="counter-item">
+                <span class="counter-number" id="count-minutes">00</span>
+                <span class="counter-label">Min</span>
+              </div>
+              <div class="counter-divider">:</div>
+              <div class="counter-item">
+                <span class="counter-number" id="count-seconds">00</span>
+                <span class="counter-label">Seg</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botón de Inicio -->
+          <div class="hero-actions">
+            <button id="btn-start" class="btn-primary">
+              <span>Iniciar nuestra historia</span>
+              <span class="btn-arrow">&rarr;</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANTALLA 1: SECCIÓN DE TARJETAS HORIZONTALES -->
+      <section class="screen-section cards-screen" id="screen-cards">
+
+        <div class="cards-header-info">
+          <h2 class="section-title">Nuestros Recuerdos Especiales</h2>
+          <p class="section-subtitle" id="card-subtitle-date">Explora cada capítulo de nuestra trayectoria juntos</p>
+        </div>
+
+        <!-- Slider de Tarjetas -->
+        <div class="cards-viewport">
+          <div class="cards-track" id="cards-track">
+
+            <!-- TARJETA 1: Efecto Polaroid Flip 3D (Estructura de 2 Columnas: Foto a la izquierda, Texto/Dedicatoria a la derecha) -->
+            <article class="memory-card" data-index="0" data-milestone="2024-07-23T00:00:00"
+              data-label="23 de Julio de 2024 • El Comienzo">
+              <div class="card-glass">
+                <div class="card-tag">Capítulo 01</div>
+                <h3 class="card-title">El Comienzo de Todo</h3>
+                <p class="card-date">23 de Julio de 2024 • El Día Inicial</p>
+
+                <div class="polaroid-card-layout">
+                  <!-- COLUMNA IZQUIERDA: Polaroid 3D -->
+                  <div class="polaroid-wrapper">
+                    <div class="polaroid-card-3d" id="polaroid-card">
+                      <div class="polaroid-inner">
+                        <!-- Frente de la Polaroid -->
+                        <div class="polaroid-front">
+                          <div class="polaroid-media">
+                            <img src="img/foto1.jpeg" onerror="this.src='img/foto1.jpg'" alt="Nuestro primer recuerdo"
+                              class="polaroid-img" />
+                          </div>
+                          <div class="polaroid-caption">
+                            <span class="handwritten-text">Encontrarte es lo mejor que me ha pasado en la vida 💖</span>
+                          </div>
+                          <div class="flip-hint-badge">Gira la foto 🔄</div>
+                        </div>
+
+                        <!-- Reverso de la Polaroid -->
+                        <div class="polaroid-back">
+                          <div class="polaroid-back-content">
+                            <div class="back-heart">💌</div>
+                            <h4 class="back-title">23 de Julio de 2024</h4>
+                            <p class="back-message">
+                              "Desde este día mi mundo se volvió infinitamente más hermoso a tu lado. Gracias por
+                              aceptarme, y por dar inicio a la historia más bonita de mi vida."
+                            </p>
+                            <span class="back-signature">Con todo mi amor ✨</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- COLUMNA DERECHA: Dedicatoria y Detalles de Inicio -->
+                  <div class="polaroid-right-panel">
+                    <div class="dedication-glass-box">
+                      <div class="dedication-badge">✨ El Día que Comenzó Todo ✨</div>
+                      <h4 class="dedication-title">Nuestra Primera Celebración</h4>
+                      <p class="dedication-text">
+                        "Nuestra historia inicio de la forma más inesperada y sin buscarlo se convirtio en lo más
+                        valioso que me paso en la vida. Desde aquel día en el que, sin saberlo, aceptarías ir al Parque
+                        de las Leyendas, se formó una conexión única. Por la naturalidad con la que me sentí tan en paz
+                        a tu lado, entendí que no podía separarme de ti; por suerte me aferré a ti en todo momento hasta
+                        tomar la oportunidad de pedirte ser mi enamorada."
+                      </p>
+                      <div class="dedication-quote">
+                        "El inicio del viaje más hermoso de mi vida." 💖
+                      </div>
+                    </div>
+                    <p class="card-instruction">Haz clic o toca la foto para voltearla 🔄</p>
+                  </div>
+                </div>
+
+              </div>
+            </article>
+
+            <!-- TARJETA 2: El Sobre Secreto (Estructura de 2 Columnas con Foto Completa foto2) -->
+            <article class="memory-card" data-index="1" data-milestone="2025-01-23T00:00:00"
+              data-label="23 de Julio de 2025 • 6 Meses Juntos">
+              <div class="card-glass">
+                <div class="card-tag">Capítulo 02</div>
+                <h3 class="card-title">Primer Año Juntos</h3>
+                <p class="card-date">23 de Julio de 2025 • Momentos Inolvidables</p>
+
+                <div class="envelope-card-layout">
+                  <!-- LADO IZQUIERDO: Foto Principal Completa sin recortes (foto2) -->
+                  <div class="envelope-photo-box">
+                    <div class="photo-backdrop" style="background-image: url('img/foto2.jpeg');"></div>
+                    <img src="img/foto2.jpeg" onerror="this.src='img/foto2.jpg'" alt="Foto principal completa"
+                      class="envelope-img-full" />
+                  </div>
+
+                  <!-- LADO DERECHO: Sobre Virtual e Instrucción -->
+                  <div class="envelope-right-panel">
+                    <div class="envelope-wrapper" id="envelope-wrapper">
+                      <div class="envelope" id="envelope">
+                        <div class="envelope-back"></div>
+
+                        <!-- Carta secreta desplegable -->
+                        <div class="letter" id="letter">
+                          <div class="letter-header-row">
+                            <span class="letter-tag">La Promesa Infinita ✨</span>
+                            <span class="letter-stamp">💌</span>
+                          </div>
+
+                          <!-- Fotos foto2_1 y foto2_2 desplegadas en la carta -->
+                          <div class="letter-photos-grid">
+                            <img src="img/foto2_1.jpeg" alt="Recuerdo secreto 1" class="letter-photo-img" />
+                            <img src="img/foto2_2.jpeg" alt="Recuerdo secreto 2" class="letter-photo-img" />
+                          </div>
+
+                          <p class="letter-text">
+                            "Nuestro primer logro fue cumplir un año juntos. Ese día te hice una promesa simbolizada por
+                            un anillo, la cual me guiará siempre para esforzarme, cada día, en hacerte feliz."
+                          </p>
+                          <p class="letter-footer">Te amo infinitamente 💕</p>
+                        </div>
+
+                        <div class="envelope-front"></div>
+                        <div class="envelope-top" id="envelope-top"></div>
+                        <div class="envelope-seal" id="envelope-seal">💖</div>
+                      </div>
+                    </div>
+
+                    <p class="card-instruction" id="envelope-instruction">Haz clic en el sello para abrir tu carta
+                      secreta 💌</p>
+                  </div>
+                </div>
+
+              </div>
+            </article>
+
+            <!-- TARJETA 3: Efecto Raspa y Gana (Revela foto3 y foto3_1 juntas) -->
+            <article class="memory-card" data-index="2" data-milestone="2025-07-23T00:00:00"
+              data-label="23 de Julio de 2025 • 1 Año Juntos">
+              <div class="card-glass">
+                <div class="card-tag">Capítulo 03</div>
+                <h3 class="card-title">Creciendo Juntos</h3>
+                <p class="card-date">Descubre los Recuerdos y Aventuras</p>
+
+                <!-- Scratch Card Container -->
+                <div class="scratch-container" id="scratch-container">
+                  <div class="scratch-under-media">
+                    <img src="img/foto3.jpeg" onerror="this.src='img/foto3.jpg'" alt="Recuerdo 3"
+                      class="scratch-under-img" />
+                    <img src="img/foto3_1.jpeg" alt="Recuerdo 3_1" class="scratch-under-img" />
+                  </div>
+                  <canvas id="scratch-canvas" class="scratch-canvas"></canvas>
+                </div>
+
+                <div class="scratch-actions">
+                  <p class="card-instruction">Arrastra el cursor o dedo para raspar y revelar las fotos ✨</p>
+                  <button id="btn-reveal-scratch" class="btn-discreet-small">Revelar automáticamente 🪄</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- TARJETA 4: Dato Curioso / Complicidad -->
+            <article class="memory-card" data-index="3" data-milestone="2026-03-23T00:00:00"
+              data-label="23 de Marzo de 2026 • 1 Año y 8 Meses">
+              <div class="card-glass">
+                <div class="card-tag">Capítulo 04</div>
+                <h3 class="card-title">Un viaje muy especial</h3>
+                <p class="card-date">Nuestra aventura en Tingo Maria</p>
+
+                <div class="curious-media-wrapper">
+                  <img src="img/foto4.jpeg" onerror="this.src='img/foto4.jpg'" alt="Complicidad única"
+                    class="card-img" />
+                </div>
+
+                <!-- Botón Flotante de Dato Curioso -->
+                <div class="curious-actions">
+                  <button id="btn-curious-fact" class="btn-curious">
+                    <span>¿Te acuerdas de esto? 🤫</span>
+                  </button>
+                </div>
+
+                <!-- Botón destacado hacia el presente -->
+                <div class="present-action-container">
+                  <button id="btn-to-present" class="btn-primary btn-present">
+                    <span>Ver nuestro presente</span>
+                    <span class="btn-arrow">&rarr;</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Navegación por Tarjetas (Controles Discretos) -->
+        <div class="cards-navigation">
+          <button id="btn-prev-card" class="nav-btn btn-discreet" aria-label="Tarjeta Anterior">
+            <span class="nav-icon">&larr;</span> Anterior
+          </button>
+
+          <div class="cards-indicators" id="cards-indicators">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+            <span class="dot" data-slide="3"></span>
+          </div>
+
+          <button id="btn-next-card" class="nav-btn btn-discreet" aria-label="Tarjeta Siguiente">
+            Siguiente <span class="nav-icon">&rarr;</span>
+          </button>
+        </div>
+
+        <!-- Botón para volver a la portada -->
+        <button id="btn-back-cover" class="btn-text-back">&uarr; Volver a la portada</button>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- MODAL VENTANA EMERGENTE (Dato Curioso / Complicidad) -->
+  <div class="modal-overlay" id="modal-curious">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-icon">🤫✨</span>
+        <h3 class="modal-title">¿Te acuerdas de esto?</h3>
+      </div>
+      <div class="modal-body">
+        <p class="modal-text">
+          "El viaje de tu cumpleaños fue inolvidable, lleno de aventuras y momentos especiales en un lugar hermoso para
+          los dos. Quiero vivir muchos más viajes a tu lado y explorar el mundo contigo."
+        </p>
+        <div class="modal-quote">"Te volviste lo más especial y por ti iria hasta el fin del mundo." 💖</div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-close-modal" class="btn-primary modal-close-btn">
+          Cerrar con un beso 💕
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FASE 3: EL GRAN FINAL -->
+  <div class="finale-overlay" id="finale-overlay">
+
+    <!-- PASO 1: MOSAICO CASCADA DE RECUERDOS -->
+    <div class="finale-step step-mosaic" id="step-mosaic">
+      <div class="mosaic-photos-grid" id="mosaic-photos-grid"></div>
+      <div class="mosaic-center-card">
+        <span class="mosaic-icon">✨📸✨</span>
+        <h2 class="mosaic-text">Hemos vivido muchas cosas más que recordar...</h2>
+      </div>
+    </div>
+
+    <!-- PASO 2: CONTEO ACELERADO (VIAJE EN EL TIEMPO) -->
+    <div class="finale-step step-time-travel" id="step-time-travel">
+      <div class="time-travel-card">
+        <div class="time-travel-badge">✨ Viajando en el tiempo al presente ✨</div>
+        <h3 class="time-travel-date" id="tt-date-display">23 de Julio de 2024</h3>
+
+        <div class="time-travel-grid">
+          <div class="tt-unit"><span id="tt-years">0</span><small>AÑOS</small></div>
+          <div class="tt-colon">:</div>
+          <div class="tt-unit"><span id="tt-months">0</span><small>MESES</small></div>
+          <div class="tt-colon">:</div>
+          <div class="tt-unit"><span id="tt-days">0</span><small>DÍAS</small></div>
+        </div>
+
+        <p class="time-travel-status" id="tt-status">Calculando tiempo transcurrido...</p>
+      </div>
+    </div>
+
+    <!-- PASO 3: MENSAJE FINAL CON LAS FLORES ANIMADAS -->
+    <div class="finale-step step-final-blooms" id="step-final-blooms">
+      <div class="final-message-card" id="final-message-card">
+        <div class="final-crown-hearts">💖 🌸 💖</div>
+        <h1 class="final-big-title">¡Felices 2 Años, mi amor!</h1>
+        <p class="final-message-body">
+          Estar a tu lado todo este tiempo ha sido mi mayor felicidad.
+          Te prometo seguir esforzándome cada día para construir el camino hacia ese futuro que tanto deseamos. Te amo
+          infinito💖.
+        </p>
+        <div class="final-date-tag">23 de Julio de 2024 &ndash; 23 de Julio de 2026</div>
+
+        <div class="final-actions">
+          <button id="btn-restart-experience" class="btn-primary btn-gold">
+            <span>Revivir nuestra historia 🔁</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
